@@ -1,7 +1,7 @@
 # Task 13: Build an Issue Analyzer Agent
 
 from langchain.tools import StructuredTool
-from mcp_manager.utils import mcp_tool
+from ..utils import mcp_tool
 
 def get_open_issues( owner: str, repo: str) -> list:
         """Uses mcp_tool to get a list of open issues."""

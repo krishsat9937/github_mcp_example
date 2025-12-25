@@ -1,6 +1,6 @@
 # Task 7: Create a Custom Tool to Analyze a Repository’s Structure
 from langchain.tools import StructuredTool
-from mcp_manager.utils import mcp_tool
+from ..utils import mcp_tool
 
 def list_repo_files(owner: str, repo: str, path: str = ".") -> list:
     """

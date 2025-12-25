@@ -5,6 +5,7 @@ from ..tools.directory_scanner import get_repo_files
 from ..tools.issue_retriever import get_issue
 from ..tools.pull_request_lister import get_pull_requests
 from ..tools.branch_lister import get_repo_branches
+from ..utils import wrap_structured_tool
 
 ## Repository Structure Analyzer
 repo_structure_auditor = Agent(
@@ -14,7 +15,7 @@ repo_structure_auditor = Agent(
         "You are skilled at visualizing repository structures. You help developers by generating clean, readable "
         "Markdown summaries of files and folders, especially for documentation purposes."
         ),
-        tools = [get_repo_files],
+        tools = [wrap_structured_tool(get_repo_files)],
         verbose = True
 )
 
@@ -26,7 +27,7 @@ issue_analyst = Agent(
         "You are an experienced open-source contributor who can identify, retrieve, and analyze GitHub issues. "
         "You know how to summarize them effectively and highlight the ones that need urgent attention."
     ),
-    tools = [get_issue],
+    tools = [wrap_structured_tool(get_issue)],
     verbose = True
 )
 
@@ -35,7 +36,7 @@ pull_requests_fetcher_reporter = Agent(
     role = "Pull Request Lister",
     goal = "Fetch and provide a list of 5 most recently created pull requests from a GitHub repository.",
     backstory = "You are an expert in retrieving information about GitHub issues using the MCP server. You also concisely summarize open issues as categories and provide a comprehensive and readable report",
-    tools = [get_pull_requests],
+    tools = [wrap_structured_tool(get_pull_requests)],
     verbose = True
 )
 
@@ -44,6 +45,6 @@ repo_branch_reporter = Agent(
     role = "Repository Branch Reportor",
     goal = "Fetch and provide a list of 5 branches in a GitHub repository.",
     backstory = "You are an expert in retrieving information about GitHub issues using the MCP server. You also concisely summarize branch as categories and provide a comprehensive and readable report",
-    tools = [get_repo_branches],
+    tools = [wrap_structured_tool(get_repo_branches)],
     verbose = True
 )

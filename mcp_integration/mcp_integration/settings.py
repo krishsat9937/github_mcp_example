@@ -135,3 +135,6 @@ load_dotenv()  # Loads variables from .env
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 GITHUB_PERSONAL_ACCESS_TOKEN = os.getenv("GITHUB_PERSONAL_ACCESS_TOKEN")
+
+# Disable CrewAI telemetry
+os.environ['CREWAI_TRACING_ENABLED'] = 'false'

@@ -1,6 +1,6 @@
 # Task 17: Build the Branch Lister Agent
 from langchain.tools import StructuredTool
-from mcp_manager.utils import mcp_tool
+from ..utils import mcp_tool
 
 def list_branches( owner: str, repo: str) -> list:
         """Uses mcp_tool to get a list of repo branches."""

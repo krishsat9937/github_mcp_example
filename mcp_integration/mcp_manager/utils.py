@@ -43,6 +43,53 @@ def mcp_tool(command_args: list[str]) -> dict or list or str or None:
         return None
 
 
+# Tool wrapper to make LangChain StructuredTool compatible with CrewAI
+from crewai.tools import BaseTool
+from langchain.tools import StructuredTool
+from pydantic import PrivateAttr
+from typing import Type, Any
+
+class StructuredToolWrapper(BaseTool):
+    """Wrapper to make LangChain StructuredTool work with CrewAI"""
+    
+    _structured_tool: StructuredTool = PrivateAttr()
+    
+    def __init__(self, structured_tool: StructuredTool, **kwargs):
+        super().__init__(
+            name=structured_tool.name,
+            description=structured_tool.description,
+            **kwargs
+        )
+        self._structured_tool = structured_tool
+    
+    def _run(self, owner: str = "", repo: str = "", path: str = ".", **kwargs) -> str:
+        """Run the wrapped StructuredTool"""
+        try:
+            # For tools that expect specific parameters, construct them properly
+            if hasattr(self._structured_tool, 'func'):
+                # Get the function signature to understand expected parameters
+                func = self._structured_tool.func
+                if 'owner' in func.__code__.co_varnames and 'repo' in func.__code__.co_varnames:
+                    # This is likely a GitHub tool that needs owner and repo
+                    result = func(owner=owner, repo=repo, path=path)
+                else:
+                    # Pass all available kwargs
+                    result = func(**kwargs)
+            else:
+                # Fallback to run method
+                params = {'owner': owner, 'repo': repo, 'path': path}
+                result = self._structured_tool.run(params)
+            
+            return str(result) if result is not None else "No results found"
+        except Exception as e:
+            return f"Error: {str(e)}"
+
+
+def wrap_structured_tool(structured_tool: StructuredTool) -> StructuredToolWrapper:
+    """Convert a LangChain StructuredTool to CrewAI compatible tool"""
+    return StructuredToolWrapper(structured_tool)
+
+
 
 # def mcp_tool(command_args: list[str]) -> dict or list or str or None:
 #     """
