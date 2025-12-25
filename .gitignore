@@ -1,0 +1,102 @@
+# ============================
+# Python / Django
+# ============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.so
+*.sqlite3
+*.db
+*.log
+*.pot
+*.mo
+*.egg-info/
+.eggs/
+dist/
+build/
+develop-eggs/
+downloads/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Django
+*.sqlite3
+staticfiles/
+media/
+local_settings.py
+.env
+.env.*
+secrets.json
+
+# ============================
+# Bun / Node / JS
+# ============================
+node_modules/
+bun.lockb
+npm-debug.log*
+pnpm-lock.yaml
+yarn.lock
+*.tsbuildinfo
+
+# ============================
+# MCP / Tokens / Secrets
+# ============================
+*token*
+*.pem
+*.key
+*.crt
+credentials.json
+auth.json
+
+# ============================
+# Docker
+# ============================
+.docker/
+docker-compose.override.yml
+
+# ============================
+# OS Junk
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================
+# IDE / Editor
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============================
+# Caches / Downloads
+# ============================
+.cache/
+tmp/
+.tmp/
+downloads/
+cookies.txt
+
+# ============================
+# Build Artifacts
+# ============================
+*.zip
+*.tar.gz
+*.tgz
+*.bak
+*.old
+
+# ============================
+# Educative / Online Sandbox
+# ============================
+.educative/
+usercode/
+
+.vscode
+mcpcurl
